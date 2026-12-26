@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b101c">
+  <title>鉄打ち | TETSU UCHI</title>
+  <meta name="description" content="熱いうちに、狙って叩け。20打でお題の形を作るドット絵の鍛冶ゲーム。目指せ再現度100%！">
+  <meta property="og:title" content="鉄打ち | TETSU UCHI">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="20打でどこまで似せられる？ 熱い鉄を叩いて再現度100%を目指そう。">
+  <meta property="og:image" content="https://xllok.github.io/tetsu-uchi/card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./anvil.svg" type="image/svg+xml">
+  <link rel="preload" href="./dot.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script defer src="./forge.js?v=1"></script>
+  <script defer src="./art.js?v=1"></script>
+  <script defer src="./game.js?v=1"></script>
+</head>
+<body>
+<main id="game">
+  <div class="scenery" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header>
+    <h1><img src="./anvil.svg" alt=""><span>鉄打ち<small>TETSU UCHI</small></span></h1>
+    <nav aria-label="ゲームメニュー">
+      <button id="records" title="お題別の自己ベスト">
+        <i data-icon="cup"></i><span class="best-data"><span class="best-label">自己ベスト</span><span><b id="best">---</b> <small>pt</small></span></span>
+      </button>
+      <span class="divider"></span>
+      <button id="sound" class="metal compact" aria-label="音を消す" title="音を消す" aria-pressed="true"><i data-icon="volume"></i></button>
+      <button id="help" class="metal compact" aria-label="遊び方" title="遊び方"><i data-icon="help"></i></button>
+    </nav>
+  </header>
+  <section class="target" aria-label="お題選択">
+    <button class="switch" id="prev" aria-label="前のお題"><i data-icon="left"></i></button>
+    <button id="choose" aria-label="お題一覧を開く">
+      <span class="kicker" id="targetTag">お題</span>
+      <span id="weaponName">短剣</span>
+      <span class="weapon"><canvas id="targetArt" width="144" height="24"></canvas><i class="shine" data-icon="shine"></i></span>
+    </button>
+    <button class="switch" id="next" aria-label="次のお題"><i data-icon="right"></i></button>
+  </section>
+  <div id="field" role="button" tabindex="0" aria-label="鉄を叩く。左右キーで位置を決め、スペースで打つ。長押しで強打。"></div>
+  <div id="tip" aria-live="polite"></div>
+  <div id="instructions" aria-hidden="true">
+    <i data-icon="hand"></i><span><span id="actionText">クリック</span>で叩く</span><em></em><span><strong>長押し</strong>で強打</span>
+  </div>
+  <div class="hud">
+    <section class="shots">
+      <div class="shotline"><span class="shotlabel"><i data-icon="mallet"></i>残り打数</span>
+        <span class="count"><b id="hits" class="figures">20</b><span class="cap"> / 20</span></span>
+      </div>
+      <div id="meter" aria-hidden="true"></div>
+    </section>
+    <section class="similarity">
+      <span class="match-label">再現度</span>
+      <output id="accuracy"><b id="percent" class="figures">0.0</b><span>%</span></output>
+    </section>
+    <section class="actions">
+      <button id="reset" class="metal" aria-label="最初からやり直す" title="最初からやり直す"><i data-icon="reset"></i></button>
+      <button id="finish" class="metal primary"><i data-icon="sparkles"></i>仕上げる</button>
+    </section>
+  </div>
+  <div id="status" class="sr-only" aria-live="polite"></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div id="sheet">
+    <button class="close" aria-label="閉じる" id="close"><i data-icon="close"></i></button>
+    <div id="content"></div>
+  </div>
+</dialog>
+<noscript>遊ぶにはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
